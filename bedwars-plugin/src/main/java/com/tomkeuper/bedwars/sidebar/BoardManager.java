@@ -62,11 +62,11 @@ public class BoardManager implements IScoreboardService {
     private static NameTagManager nameTagManager;
     @Getter
     private static BoardManager instance;
-    private final HashMap<TabPlayer, Integer> tabPlayersPrefix = new HashMap<>();
-    private final HashMap<TabPlayer, Integer> tabPlayersSuffix = new HashMap<>();
-    private final HashMap<TabPlayer, Integer> headPlayersPrefix = new HashMap<>();
-    private final HashMap<TabPlayer, Integer> headPlayersSuffix = new HashMap<>();
-    private final HashMap<TabPlayer, Integer> tabPlayersTitle = new HashMap<>();
+    private final Map<TabPlayer, Integer> tabPlayersPrefix = Collections.synchronizedMap(new WeakHashMap<>());
+    private final Map<TabPlayer, Integer> tabPlayersSuffix = Collections.synchronizedMap(new WeakHashMap<>());
+    private final Map<TabPlayer, Integer> headPlayersPrefix = Collections.synchronizedMap(new WeakHashMap<>());
+    private final Map<TabPlayer, Integer> headPlayersSuffix = Collections.synchronizedMap(new WeakHashMap<>());
+    private final Map<TabPlayer, Integer> tabPlayersTitle = Collections.synchronizedMap(new WeakHashMap<>());
 
     public final Map<UUID, TabPlayer> tabPlayerCache = new ConcurrentHashMap<>();
 
@@ -590,7 +590,7 @@ public class BoardManager implements IScoreboardService {
     }
 
     @NotNull
-    private String getString(TabPlayer tabPlayer, int currentIndex, List<String> fixList, HashMap<TabPlayer, Integer> tabPlayersPrefix) {
+    private String getString(TabPlayer tabPlayer, int currentIndex, List<String> fixList, Map<TabPlayer, Integer> tabPlayersPrefix) {
         String prefix;
         if (currentIndex + 1 >= fixList.size()) {
             tabPlayersPrefix.put(tabPlayer, 0);
